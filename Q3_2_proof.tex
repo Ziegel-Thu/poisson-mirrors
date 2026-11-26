@@ -1,0 +1,512 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.12]
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{enumitem,booktabs,longtable}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\setlist{nosep}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.10}
+\allowdisplaybreaks
+\newtheoremstyle{chinesetheorem}{6pt}{6pt}{\normalfont}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{chinesetheorem}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{说明}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb S^1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pa}{\partial}
+\newcommand{\pb}{\bar\partial}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\title{Q3.2：泊松镜段的逃逸\texorpdfstring{\\}{ }有限体积不变集方法的完整证明稿}
+\author{研究与核验记录}
+\date{2026年11月25日\quad v1.1（完整证明稿，局部表述补充）}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文研究平面上局部有限的双面直镜段所产生的反射轨迹。核心是一个分析命题：在具有有限个锥点及欧氏平面端的连通平坦曲面上，有界、在底空间有紧支撑的测地流不变函数必为零。其证明将近期三角形台球证明中的局部角 Fourier 能量方法，扩展到无限面积但不变函数具有固定紧支撑的情形；所有需要的估计在本文重新证明。
+
+由此推出：有限镜段系统的无界空隙中，几乎每个位置--方向状态的正向轨迹无界。有限截断、平移平稳性及 Fubini 定理随后给出泊松模型的方向平均逃逸概率恰等于原点所在空隙无界的概率。均匀倾角时，旋转不变性将此结论提升为每个固定初始方向的概率恒等式。一般非均匀倾角不能任意固定方向；文中给出水平--竖直镜段的反例。
+
+本文是本轮形成的可逐项核验的证明稿；分析方法的来源、扩展步骤及外部审阅状态均予以明示，不将数值试验或文献中三角形定理的原陈述直接当作本模型的定理。
+\end{abstract}
+
+\tableofcontents
+
+\section{结论、量词与文献地位}
+
+镜段长度记作 $\varepsilon>0$，泊松点过程的强度为 $1$，倾角独立服从 $\mu$，角度以 $\pi$ 为模。记镜段并集为 $M(\omega)$，含原点的空隙分支为 $C(\omega)$。以初始方向 $\alpha\in[0,2\pi)$ 出发的正向光线记作 $X_t^{\omega,\alpha}$。本文的逃逸只表示
+\[
+ I_\alpha(\omega)=\ind\left\{\sup_{t\ge0}|X_t^{\omega,\alpha}|=\infty\right\};
+\]
+它不表示 $|X_t|\to\infty$，也不包含扩散或中心极限定理。
+
+\begin{theorem}[泊松镜段的方向平均恒等式]\label{thm:poisson}
+对任意倾角概率分布 $\mu$ 和任意固定 $\varepsilon>0$，几乎处处有
+\begin{equation}\label{eq:quenched}
+ \frac1{2\pi}\int_0^{2\pi} I_\alpha(\omega)\dd\alpha
+ =\ind\{C(\omega)\text{ 无界}\}.
+\end{equation}
+因此
+\begin{equation}\label{eq:annealed}
+ \overline\theta_\mu(\varepsilon)
+ :=\frac1{2\pi}\int_0^{2\pi}\PP_\mu(I_\alpha=1)\dd\alpha
+ =\PP_\mu(C\text{ 无界}).
+\end{equation}
+若 $\mu(\dd\phi)=\dd\phi/\pi$，则对每个固定的确定性方向 $\alpha$，
+\begin{equation}\label{eq:uniform}
+ \PP_\mu(I_\alpha=1)=\PP_\mu(C\text{ 无界}),
+ \qquad
+ \PP_\mu(C\text{ 无界},I_\alpha=0)=0.
+\end{equation}
+\end{theorem}
+
+这里每个 $\varepsilon$ 的几乎处处结论分别成立；不声称存在同时适用于所有实数 $\varepsilon$ 的同一个满概率集合。式 \eqref{eq:uniform} 的量词是“对每个固定 $\alpha$，相应事件几乎处处成立”，不将其交换成“几乎处处对所有 $\alpha$ 成立”。
+
+\begin{corollary}[与 Grimmett Q3.2 的连接]\label{cor:threshold}
+采用题目给定的针状渗流阈值 $\varepsilon_c(\mu)\in(0,\infty)$。对于一般非退化 $\mu$，方向平均意义下的正逃逸范围覆盖整个
+\[
+ 0<\varepsilon<\varepsilon_c(\mu).
+\]
+均匀倾角时，对每个固定方向都有相同结论。因此在上述明确量词下可取
+$\varepsilon'_c(\mu)=\varepsilon_c(\mu)$。
+本文不需要、也不另行断言几何临界点本身的渗流行为；若临界点的几何概率已知，\eqref{eq:annealed}--\eqref{eq:uniform} 直接给出其动力学概率。
+\end{corollary}
+
+Grimmett 2022 的 \S3.3 明确提出这一问题，并说明 Harris 的有理角支撑结果不能处理一般均匀倾角 \cite{grimmett,harris}。本轮检索未找到明确以泊松均匀镜段逃逸为结论的后续论文；这并不是对所有文献不存在该结论的证明。实际使用的新入口是 2026 年三角形台球预印本 \cite{oai} 的局部能量及两次极限方法。该文的定理陈述限于三角形；本文不越范围引用其主定理，而在 \S\ref{sec:analysis} 完整证明所需的无限面积、紧支撑版本。Forni--Moll \cite{fornimoll} 提供角 Fourier 与平坦线丛分析的背景；二维 holonomy 叶状结构的遍历性本身不等于一维测地流的遍历性。
+
+\section{分析核心：有界不变函数的紧支撑刚性}\label{sec:analysis}
+
+\subsection{曲面、流及局部几何}
+
+设 $\widehat S$ 为连通、适当、无边界的定向欧氏锥曲面，锥点集合 $\Sigma$ 有限；每个锥角是有限的正数。设在某个紧集以外，曲面由有限个欧氏平面端组成，并至少有一个这样的端。令
+\[
+ S=\widehat S\setminus\Sigma,
+ \qquad \mathcal M=T^1S,\quad \pi:\mathcal M\to S,
+ \qquad \dd\nu=\dd A\,\frac{\dd\vartheta}{2\pi}.
+\]
+假设正反向测地流 $\Phi_t$ 在一个不变的满测度集合上对所有实数 $t$ 有定义，并保持 $\nu$。有限镜段所给曲面的这一性质将在 \S\ref{sec:geometry} 直接核验。注意 $\nu(\mathcal M)=\infty$。
+
+算子 $\mathcal U_tu=u\circ\Phi_t$ 构成强连续的 $L^2$ 酉群：对正则紧支撑光滑函数，充分短时间内的流在普通平坦坐标中运行，故强连续性直接成立；再用这类函数的 $L^2$ 稠密性及酉性推广。其闭生成元仍记为 $X$，它在正则光滑函数上等于下文的局部向量场，并且反自伴随。
+
+称 $f$ 具有底空间紧支撑，是指存在完成曲面 $\widehat S$ 中的紧集 $K$，使 $f=0$ 几乎处处于 $T^1(S\setminus K)$。允许 $K$ 包含锥点；不预先指定锥点迹，也不假设函数属于全局水平 Sobolev 空间。
+
+\begin{theorem}[紧支撑刚性]\label{thm:rigidity}
+若 $f\in L^\infty(\mathcal M,\nu)$ 具有底空间紧支撑，且
+\[
+ f\circ\Phi_t=f\quad\text{在 }L^2\text{ 中对每个 }t\in\R\text{ 成立},
+\]
+则 $f=0$ 几乎处处。
+\end{theorem}
+
+紧支撑保证 $f\in L^2$。证明首先表明所有角 Fourier 系数平行，再利用曲面连通且面积无限排除非零平行 $L^2$ 系数。证明中不需要锥角有理或无理，也不要求锥角大于 $2\pi$。
+
+取定向平坦坐标 $z=x+iy$，方向角为 $\vartheta$。记
+\[
+ \pa=\tfrac12(\pa_x-i\pa_y),\qquad
+ \pb=\tfrac12(\pa_x+i\pa_y),
+\]
+\begin{equation}\label{eq:XY}
+ X=e^{i\vartheta}\pa+e^{-i\vartheta}\pb,
+ \qquad Y=i e^{i\vartheta}\pa-i e^{-i\vartheta}\pb.
+\end{equation}
+$X$ 沿测地流，$Y$ 沿垂直方向平移；在正则坐标中 $[X,Y]=0$。二者对 $\nu$ 形式反对称。
+
+令 $P_j u=u_j(z)e^{ij\vartheta}$ 为第 $j$ 个角 Fourier 分量。在坐标变换 $z'=e^{i\gamma}z+c$ 下，
+\[
+ u'_j=e^{-ij\gamma}u_j,\quad
+ (\pa u_j)'=e^{-i(j+1)\gamma}\pa u_j,\quad
+ (\pb u_j)'=e^{-i(j-1)\gamma}\pb u_j.
+\]
+因此 $u_j$ 是平坦酉线丛的截面，以下范数、配对与弱梯度均与坐标无关。分布意义下有
+\begin{equation}\label{eq:recurrence}
+ (Xu)_j=\pa u_{j-1}+\pb u_{j+1},\qquad
+ (Yu)_j=i\pa u_{j-1}-i\pb u_{j+1}.
+\end{equation}
+本文内积对第一项线性。
+
+记 $r(x)=d(x,\Sigma)$；若 $\Sigma=\varnothing$，则取 $r=\infty$。由于锥点有限且锥角正，存在常数 $k_0$，使对充分小的 $\delta>0$，每个 $r(x)>k_0\delta$ 的点有嵌入的半径 $4\delta$ 的平坦圆盘。证明如下：在锥点附近选择半径 $c r(x)$ 的圆盘，$c>0$ 依赖固定锥角；远离锥点的紧部有正的局部注入半径下界，欧氏端则直接成立。并且对每个固定 $a>0$，
+\begin{equation}\label{eq:area}
+ \Area\{r\le a\delta\}\le C_a\delta^2.
+\end{equation}
+
+\subsection{只在位置变量上平滑}
+
+取非负、径向、支撑于单位圆盘且积分为一的光滑核 $\rho$，令 $\rho_\delta(y)=\delta^{-2}\rho(y/\delta)$。在安全区域 $r>k_0\delta$ 中定义
+\[
+ (S_\delta u)(x,\vartheta)=\int\rho_\delta(y)u(x-y,\vartheta)\dd y,
+\]
+积分使用上述嵌入圆盘，方向沿短线段平行搬运。核的径向性保证定义与平坦坐标选择无关。
+
+\begin{lemma}[平滑及支撑]\label{lem:smoothing}
+在安全区域中，$S_\delta$ 与 $\delta\nabla S_\delta$ 的 $L^2\to L^2$ 算子范数一致有界，$\norm{S_\delta u}_\infty\le\norm u_\infty$，且局部与 $X,Y$ 交换。对每个固定 $u\in L^2$，
+\begin{equation}\label{eq:scaled-derivative}
+ \delta\norm{YS_\delta u}_{L^2(r>k_0\delta)}\longrightarrow0.
+\end{equation}
+同时 $S_\delta u\to u$ 在正则紧集上局部 $L^2$ 收敛。
+
+若 $L>k_0+4$，$g$ 的底空间支撑紧且 $g=0$ 于 $r<L\delta$，则 $S_\delta g$ 支撑于 $r\ge(L-1)\delta$，可在其余区域延拓为零。它具有正则曲面中的紧支撑，并满足
+\begin{equation}\label{eq:adjoint}
+ \ip{YS_\delta u}{g}=-\ip{u}{YS_\delta g}.
+\end{equation}
+若 $Xg\in L^2$，则同一延拓下
+\begin{equation}\label{eq:commute}
+ XS_\delta g=S_\delta Xg,
+ \qquad \norm{XS_\delta g}_2\le C\norm{Xg}_2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在共同平坦圆盘内，这是保留方向角的普通卷积。核及其一阶位置导数乘 $\delta$ 后，分别对两个位置变量的绝对积分均一致有界；平行搬运保持角测度。因此 Schur 估计给出 $L^2$ 界。局部交换及 $L^\infty$ 界直接成立。
+
+对光滑、正则紧支撑输入，\eqref{eq:scaled-derivative} 显然成立；这类输入在 $L^2$ 中稠密，结合一致的缩放导数界得到一般情形。近似恒等算子的局部收敛亦相同。
+
+若卷积核连接 $x,y$ 且其中一点在 $g$ 的支撑中，两点均处于安全区域；反转短线段使平行搬运取逆，并保持径向核不变。这给出自伴随性。再用 $Y_xK(x-y)=-Y_yK(x-y)$，得到 \eqref{eq:adjoint}。距离函数的三角不等式给出支撑余量，因而零延拓不产生边界分布。局部交换遂给出 \eqref{eq:commute}。
+\end{proof}
+
+\subsection{局部能量估计与每个系数的正则性}
+
+对水平弱导数存在的函数，采用
+\[
+ \norm{\nabla w}_2^2=\norm{Xw}_2^2+\norm{Yw}_2^2
+ =\sum_{j\in\Z}\norm{\nabla w_j}_2^2.
+\]
+
+\begin{lemma}[局部化的 Fourier 能量估计]\label{lem:energy}
+设 $w$ 在正则曲面 $S$ 中有底空间紧支撑，$Xw,Yw\in L^2$，且 $Xw$ 在底空间集合 $E$ 以外为零。则对每个 $j\in\Z$，
+\begin{equation}\label{eq:energy}
+ \norm{\nabla w_j}_2^2
+ \le4\norm{Xw}_2\norm{\ind_E\nabla w}_2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+平坦线丛的转移因子是常数且模为一，所以 $w_j\dd\overline{w_j}$ 是全局一形式。对正则紧支撑截面使用 Stokes，再以 Sobolev 逼近延拓，得到
+\begin{equation}\label{eq:CR}
+ \norm{\pa w_j}_2^2=\norm{\pb w_j}_2^2
+ =\tfrac14\norm{\nabla w_j}_2^2.
+\end{equation}
+令 $D_j=\norm{\pa w_j}_2^2$。由 \eqref{eq:recurrence} 与 \eqref{eq:CR}，
+\[
+ D_j-D_{j+2}
+ =\operatorname{Re}\ip{(Xw)_{j+1}}{\pa w_j-\pb w_{j+2}}.
+\]
+两个被配对的截面属于同一个角阶为 $j+1$ 的线丛。第一因子在 $E$ 外为零。水平梯度的 Fourier 平方可和性给出 $D_{j+2n}\to0$，故沿同一奇偶性望远镜求和，并用 Cauchy--Schwarz，得到
+\[
+ D_j\le\norm{Xw}_2
+ \left(\sum_{k\ge0}\norm{\ind_E(\pa w_{j+2k}-\pb w_{j+2k+2})}_2^2\right)^{1/2}.
+\]
+逐点用 $|a-b|^2\le2|a|^2+2|b|^2$ 与 Parseval，括号内的量不超过 $\norm{\ind_E\nabla w}_2^2$。乘以 $4$ 即得 \eqref{eq:energy}。
+\end{proof}
+
+\begin{lemma}[有界局部不变量的系数梯度]\label{lem:coeff}
+设 $h\in L^\infty$ 具有底空间紧支撑 $K$，$\norm h_\infty\le H$，且 $Xh=0$ 在正则束上局部分布意义成立。则每个 $h_j$ 有全局平方可积弱梯度，且
+\begin{equation}\label{eq:coeff}
+ \norm{\nabla h_j}_2\le CH\qquad(j\in\Z).
+\end{equation}
+常数依赖固定几何与 $K$，不依赖 $j$。本引理不要求 $h$ 已被证明为全局流不变量。
+\end{lemma}
+
+\begin{proof}
+取光滑底空间截断 $\chi_\delta$，在 $r\le(k_0+1)\delta$ 为零，在 $r\ge(k_0+2)\delta$ 为一，且 $|\nabla\chi_\delta|\le C/\delta$。令
+\[
+ w_\delta=\chi_\delta S_\delta h.
+\]
+其正则底空间支撑紧；在无穷远不需要另加截断，因为 $h$ 支撑于固定 $K$，卷积只扩张支撑至 $K_\delta$。局部交换给出
+\[
+ Xw_\delta=(X\chi_\delta)S_\delta h.
+\]
+右边支撑于面积 $O(\delta^2)$ 的有限个锥环带 $E_\delta$。在这些环带上
+\[
+ |Xw_\delta|+|\nabla w_\delta|\le CH/\delta.
+\]
+因此 \eqref{eq:energy} 右侧的两个 $L^2$ 范数均至多 $CH$，给出所有角阶一致的梯度界。对固定 $j$，$(w_\delta)_j\to h_j$ 局部 $L^2$，梯度在全局 $L^2$ 中弱预紧。对正则紧支撑测试截面积分分部，可将弱极限识别为 $\nabla h_j$；下半连续性给出 \eqref{eq:coeff}。
+\end{proof}
+
+此处只得到每一个系数的界，没有得到 $\sum_j\norm{\nabla h_j}_2^2<\infty$。后续论证不得使用这个未证明的加强。
+
+\subsection{两次极限使每个系数梯度归零}
+
+\begin{proposition}\label{prop:parallel}
+在定理 \ref{thm:rigidity} 的假设下，每个角 Fourier 系数满足
+\[
+ \pa f_j=\pb f_j=0
+\]
+在正则曲面上的分布意义成立。
+\end{proposition}
+
+\begin{proof}
+记 $H=\norm f_\infty$，$F=\norm f_2$，并固定一个角阶 $m\in\Z$。流不变性给出 $Xf=0$，故引理 \ref{lem:coeff} 适用。
+
+\paragraph{第一步：构造只有一个端项的方程。}
+令
+\begin{equation}\label{eq:UB}
+ U=\sum_{k\ge0}P_{m+2k}f\in L^2,
+ \qquad B=e^{i(m-1)\vartheta}\pb f_m\in L^2.
+\end{equation}
+对有限和 $U_N=\sum_{k=0}^NP_{m+2k}f$，\eqref{eq:recurrence} 给出
+\[
+ XU_N=B+e^{i(m+2N+1)\vartheta}\pa f_{m+2N}.
+\]
+末项的 $L^2$ 范数由 \eqref{eq:coeff} 一致控制，其角阶趋于正无穷，因此对任意固定 $L^2$ 测试函数弱收敛到零。又 $U_N\to U$ 于 $L^2$，故
+\begin{equation}\label{eq:XU}
+ XU=B
+\end{equation}
+在正则束上分布意义成立。
+
+\paragraph{第二步：构造避开锥点的长时间平均。}
+固定 $s>0$，以后先令 $\delta\downarrow0$，取
+\[
+ T=s/\delta,
+ \quad
+ G_\delta=\{z:r(\Phi_tz)>L\delta\text{ 对所有 }0\le t\le T\}.
+\]
+沿单位速度轨迹 $r$ 是 $1$-Lipschitz。用步长至多 $\delta$ 的时间网格检测坏轨迹，并用测度保持性与 \eqref{eq:area}，得
+\begin{equation}\label{eq:bad}
+ \nu(G_\delta^c)\le C(T\delta+\delta^2)=C(s+\delta^2).
+\end{equation}
+这是有限个锥点邻域的网格并集估计；不需要整个曲面的测度有限。
+
+设 $a_\delta=f\ind_{G_\delta}$，并定义 Bochner 时间平均
+\begin{equation}\label{eq:g}
+ g_\delta=\frac1T\int_0^T a_\delta\circ\Phi_{-t}\dd t.
+\end{equation}
+流不变性与 Fubini 给出 $|g_\delta|\le|f|$ 几乎处处，故其支撑仍在同一个固定 $K$ 内。若积分中某项非零，该状态是好轨段上的一点，所以 $g_\delta=0$ 于 $r<L\delta$。此外
+\begin{align}
+ \norm{g_\delta-f}_2&\le CH\sqrt{s+\delta^2},\label{eq:g-close}\\
+ Xg_\delta&=\frac{a_\delta-a_\delta\circ\Phi_{-T}}{T},
+ \qquad\norm{Xg_\delta}_2\le\frac{2F}{T}.\label{eq:Xg}
+\end{align}
+最后一个等式是保持测度流的强连续 $L^2$ 酉群的时间平均公式，所以 $g_\delta\in\Dom(X)$；它不对 $G_\delta$ 的指示函数求导。公式中两项都支撑于 $r\ge L\delta$，也在 $K$ 内。
+
+\paragraph{第三步：以生成元分部积分控制端项配对。}
+在安全区域，\eqref{eq:XU} 与局部交换给出 $XYS_\delta U=YS_\delta B$。取光滑截断 $\eta_\delta$，在 $r\ge(L-1)\delta$ 为一，在靠近安全区域边界的较小邻域为零。函数
+\[
+ A_\delta=\eta_\delta YS_\delta U
+\]
+在正则曲面中有底空间紧支撑；固定 $\delta$ 时卷积给出其水平 $H^1$ 正则性，所以 $A_\delta\in\Dom(X)$。具体地，用有限个平坦坐标覆盖其支撑并取底空间分割单位，在坐标中同时平滑位置与角变量。局部 $X,Y$ 导数等价于位置弱梯度，因此得到正则紧支撑光滑函数在 $\norm{\cdot}_2+\norm{X\cdot}_2$ 图范数下逼近 $A_\delta$；生成元闭性给出上述定义域包含。由于 $g_\delta$ 及 $Xg_\delta$ 支撑处 $\eta_\delta=1$，生成元的反自伴随性给出
+\begin{align}
+ \ip{YS_\delta B}{g_\delta}
+ &=\ip{XA_\delta}{g_\delta}
+ =-\ip{A_\delta}{Xg_\delta}
+ =-\ip{YS_\delta U}{Xg_\delta}.
+\end{align}
+因而由 \eqref{eq:scaled-derivative}，在固定 $s$ 时
+\[
+ \left|\ip{YS_\delta B}{g_\delta}\right|
+ \le\frac{2F}{T}\norm{YS_\delta U}_{L^2(r>k_0\delta)}
+ =\frac{2F}{s}\delta\norm{YS_\delta U}_{L^2(r>k_0\delta)}\longrightarrow0.
+\]
+令 $w_\delta=S_\delta g_\delta$，按引理 \ref{lem:smoothing} 延拓，则 \eqref{eq:adjoint} 给出
+\begin{equation}\label{eq:pairzero}
+ \ip{B}{Yw_\delta}\longrightarrow0.
+\end{equation}
+这种生成元配对避免了对角变量尚未光滑的场逐轨道选取代表元的问题。
+
+\paragraph{第四步：固定 $s$ 的弱极限。}
+由平滑估计及 \eqref{eq:Xg}，
+\[
+ \norm{\nabla w_\delta}_2\le CF/\delta,
+ \qquad \norm{Xw_\delta}_2\le CF/T.
+\]
+在 \eqref{eq:energy} 取 $E=S$，得到
+\begin{equation}\label{eq:firstbound}
+ \norm{\nabla(w_\delta)_j}_2^2\le CF^2/s.
+\end{equation}
+固定 $s$ 时，取子列使 $w_\delta$ 弱收敛于 $g^{(s)}$。由卷积对称性，对每个正则紧支撑测试函数 $\varphi$，
+\[
+ \ip{w_\delta-g_\delta}{\varphi}
+ =\ip{g_\delta}{S_\delta\varphi-\varphi}\longrightarrow0,
+\]
+所以 $g_\delta$ 具有相同的弱极限。闭凸集的弱闭性及弱下半连续性给出
+\begin{equation}\label{eq:weaklimit}
+ |g^{(s)}|\le H,\qquad \supp g^{(s)}\subset\pi^{-1}(K\cap S),
+ \qquad Xg^{(s)}=0,\qquad
+ \norm{g^{(s)}-f}_2\le CH\sqrt{s}.
+\end{equation}
+其中 $Xg^{(s)}=0$ 仅需先按局部分布解释。
+
+$B$ 只有角阶 $m-1$，故 \eqref{eq:pairzero} 只涉及 $(w_\delta)_{m-2}$ 与 $(w_\delta)_m$ 的梯度。利用 \eqref{eq:firstbound} 抽取它们的全局 $L^2$ 弱极限，并以局部测试识别梯度，得到
+\begin{equation}\label{eq:pair-s}
+ \ip{B}{P_{m-1}Yg^{(s)}}=0.
+\end{equation}
+这里投影导数由 \eqref{eq:recurrence} 中两个系数梯度定义；没有假定 $Yg^{(s)}$ 的完整 $L^2$ 范数有限。
+
+\paragraph{第五步：再令 $s\downarrow0$。}
+不能在此使用随 $s^{-1/2}$ 恶化的 \eqref{eq:firstbound}。改用 \eqref{eq:weaklimit} 的精确局部方程、同一紧支撑及有界性，重新应用引理 \ref{lem:coeff}：
+\[
+ \norm{\nabla(g^{(s)})_j}_2\le CH,
+\]
+常数与 $s$ 无关。又 $g^{(s)}\to f$ 于 $L^2$。对相关两个角阶的梯度再次取弱极限并作局部识别，式 \eqref{eq:pair-s} 得
+\[
+ \ip{B}{P_{m-1}Yf}=0.
+\]
+由 $Xf=0$ 的第 $m-1$ 个系数，$\pa f_{m-2}=-\pb f_m$，因而
+\[
+ P_{m-1}Yf=-2iB,
+ \qquad 0=\ip{B}{-2iB}=2i\norm B_2^2.
+\]
+故 $\pb f_m=0$。由于 $m$ 任意，递推式同时给出所有 $\pa f_j=0$，命题得证。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:rigidity} 的证明]
+由命题 \ref{prop:parallel}，每个 $f_j$ 是平行截面。在连通正则曲面上，$|f_j|$ 为常数。又 $f_j\in L^2(S)$ 而 $\Area(S)=\infty$，所以该常数只能为零。所有角 Fourier 分量均为零，故 $f=0$ 几乎处处。
+\end{proof}
+
+\section{有限镜段系统与锥曲面的精确连接}\label{sec:geometry}
+
+\subsection{允许交点，但区分不同扇区}
+
+设 $F$ 是有限个闭直线段的并。暂假设：线段不共线重叠；端点不落在其他线段上；没有三重交点；不同非平行段的交点均在两段内部。泊松模型几乎处处满足这些条件，见下文。
+
+$\R^2\setminus F$ 有唯一无界连通分支 $U$。为避免把几何交点的不同入射扇区错误粘合，先取 $U$ 的内在长度度量完成 $\overline U^{\mathrm{int}}$，再沿其各条边界侧，将两个取相反定向的副本粘合。记所得双倍曲面为 $\widehat S_F$。
+
+局部情况如下。
+\begin{enumerate}
+\item 线段内部的边界侧是半平面；双倍后是普通平坦圆盘。
+\item 自由镜段端点处，$U$ 的内角为 $2\pi$；双倍后锥角为 $4\pi$。
+\item 物理交点附近，每个属于 $U$ 的扇区各自有一个内在完成角点；若扇区角为 $\beta>0$，其双倍锥角是 $2\beta$。不同扇区不可未经完成过程而识别成同一点。
+\end{enumerate}
+故锥点有限，所有锥角正且有限。该曲面在某个大圆以外有两个欧氏平面端，面积无限；正则部分连通。若 $F$ 为空，直接分别使用两个平面即可。
+
+为核验适当性，取一个严格包含 $F$ 的大正方形。所有镜段的有限条支撑直线将它分成有限个凸多边形胞腔。属于 $U$ 的部分在人工分割边上粘合、在真实镜面侧保留边界，其内在完成及双倍均为有限个紧多边形的粘合；外面再接两个欧氏端。这给出完整、适当的完成曲面。特别地，对折叠位置映射 $q$，每个 $q^{-1}(\overline B_R)$ 都是完成曲面中的紧集。
+
+光线在镜面内部的反射，在双倍曲面上恰为跨过粘合边的直线延续。折叠映射将测地流投回原来的双面镜反射流；Liouville 测度相差固定的两个副本因子。
+
+\subsection{奇点与有限时间累积不产生正测度例外}
+
+固定有限的反射顺序，将各段反射展开后，撞上某个端点或交点要求一条直线经过固定的展开点，是位置--方向相空间中的零测集。反射有限字及奇点只有可数种，故所有有限次反射后撞奇点的状态是零测集。
+
+不存在另一个正测度的有限时间失定义机制。若反射时刻在有限时间 $T_*<\infty$ 内累积，记双倍曲面上的提升轨迹为 $\gamma(t)$。单位速度给出
+\[
+ d_{\widehat S_F}(\gamma(s),\gamma(t))\le |t-s|\qquad(0\le s,t<T_*).
+\]
+因此当 $t\uparrow T_*$ 时，轨迹在完成曲面中是 Cauchy 的；由上一小节的完备性，它有唯一极限点 $p\in\widehat S_F$。若 $p$ 正则，普通平坦坐标使轨迹直线延拓，并排除局部边界穿越的累积。若 $p$ 是锥点，则充分靠近 $T_*$ 的整段轨迹都处于它的一个固定锥邻域内。在该邻域展开轨迹，避开锥顶的直线总极角变化不超过 $\pi$，而分片扇区角有固定的正下界，故这一尾段只能经历有限次反射。若到达锥顶，则属于上面的有限反射字后命中奇点的零测例外。由此正反向流在一个不变满测度集合上全时有定义；以下始终在这个一次性删去奇点状态后的不变正则相空间中工作。
+
+在每个正则坐标及每个固定有限反射字上，流保持面积乘角测度；正反向唯一性与这些可数分片给出每个时间映射的测度保持性。于是 \S\ref{sec:analysis} 所需的流假设成立。
+
+\begin{theorem}[有限系统的相空间逃逸]\label{thm:finite}
+对上述任意有限镜段系统，在 $U\times\T$ 中，正向轨迹有界的状态集合具有零 Liouville 测度。
+\end{theorem}
+
+\begin{proof}
+在双倍曲面上，用折叠后的欧氏位置 $q(z)$ 定义
+\[
+ B_R^+=\{z:|q(\Phi_tz)|\le R\text{ 对所有 }t\ge0\}.
+\]
+该集合可用有理时刻表示，故可测；其测度有限，底空间支撑包含于完成曲面中的一个紧集。对 $t\ge0$，
+\[
+ \Phi_t(B_R^+)\subset B_R^+,
+ \qquad\nu(\Phi_tB_R^+)=\nu(B_R^+)<\infty.
+\]
+因此两集合模零相等。由可逆性，这对每个正负时间均给出 $\ind_{B_R^+}\circ\Phi_t=\ind_{B_R^+}$ 于 $L^2$。定理 \ref{thm:rigidity} 迫使 $\nu(B_R^+)=0$。取整数 $R$ 的可数并，再折叠回 $U$，即得结论。
+\end{proof}
+
+这里的关键并非“从无穷远进来的光不能被捕获”。我们直接把\emph{初始已位于系统内部}的有界正向状态集合变成有限测度不变函数，并将其排除。证明也不假设有界轨迹周期性；有限镜段确能困住特殊非周期轨迹 \cite{msz}，而本定理允许零测度例外。
+
+\section{局部有限环境、平稳性与旋转不变性}
+
+\begin{proposition}[确定性的局部有限版本]\label{prop:locallyfinite}
+设平面中有局部有限的闭镜段族，每段长度一致有界，且有限子族满足上一节的一般位置条件。则在其所有无界空隙分支上，几乎每个位置--方向状态的正向光线无界。
+\end{proposition}
+
+\begin{proof}
+任何有界正向轨迹都完全落在某个整数半径圆盘 $B_R$ 中。只有与 $B_R$ 相交的镜段能影响该轨迹；这些镜段组成有限族 $F_R$，并且必须保留每一整条镜段，而不在圆盘边界切断。
+
+若初始点 $x$ 属于原环境的一个无界空隙分支 $C_x$，则 $C_x\subset\R^2\setminus F_R$。所以包含 $x$ 的有限截断空隙分支也是无界的。原轨迹在整个正向时间内与 $F_R$ 产生的轨迹相同。其有界状态集合因定理 \ref{thm:finite} 为零测。对整数 $R$ 取可数并即可。奇点状态同样由有限截断的可数零测并排除。
+\end{proof}
+
+现在回到泊松模型。固定长度保证每个有界区域只受到有限条镜段影响。条件于有限个倾角，中心位置具有联合绝对连续分布，因此共线重叠、端点落于另一段、三重交点等事件均为零概率；在可数个有界盒子中取并，得到几乎处处的一般位置条件。这不需要 $\mu$ 本身绝对连续。
+
+令
+\[
+ H(\omega,x,\alpha)=\ind\{x\text{ 在无界空隙分支中，但其正向轨迹有界}\}.
+\]
+命题 \ref{prop:locallyfinite} 对几乎每个环境给出
+\[
+ \int_{[0,1]^2}\int_0^{2\pi}H(\omega,x,\alpha)\dd\alpha\dd x=0.
+\]
+对环境取期望，并用 Tonelli 与平移平稳性，得
+\[
+ 0=\int_0^{2\pi}\PP_\mu(C\text{ 无界}, I_\alpha=0)\dd\alpha.
+\]
+从而几乎处处于环境，在 $C$ 无界时几乎每个方向逃逸。若 $C$ 有界，则非碰撞时刻轨迹位于 $C$ 内，反射时刻位于 $\partial C$ 上；因此每个正则轨迹的位置始终属于闭包 $\overline C$，因而有界。固定原点位于镜段上的概率为零，奇点方向的平均测度也为零。这证明了 \eqref{eq:quenched} 与 \eqref{eq:annealed}。
+
+当 $\mu$ 均匀时，整体旋转保持环境分布，并将方向 $\alpha$ 的坏事件对应到方向 $\alpha+\gamma$。因此
+\[
+ \PP_\mu(C\text{ 无界},I_\alpha=0)
+\]
+不依赖 $\alpha$。其角积分已经为零，所以它对每个固定 $\alpha$ 都为零。奇点命中也由同样的旋转与 Fubini 论证排除。这证明 \eqref{eq:uniform}，完成定理 \ref{thm:poisson} 的证明。
+
+\section{一般倾角的固定方向反例及结论范围}
+
+取
+\[
+ \mu=\tfrac12\delta_0+\tfrac12\delta_{\pi/2},\qquad\alpha=0.
+\]
+水平方向的光线几乎处处不撞上水平镜段，因为这些镜段与其运动直线平行且不共线。与 $y=0$ 相交的竖直镜段，其横坐标形成强度 $\varepsilon/2$ 的一维泊松点过程。原点左右几乎处处各有一个最近交点。光线遂在这两个竖直镜段之间水平往返，永远有界。因此
+\[
+ \PP_\mu(I_0=1)=0\quad\text{对所有 }\varepsilon>0.
+\]
+在足够小的 $\varepsilon$ 下，几何无界空隙概率仍为正。故一般 $\mu$ 若将原问题理解为“所有预先给定的方向”，答案不能普遍为肯定；方向平均或几乎处处方向的陈述不可省略。均匀倾角的旋转对称性正是提升到每个固定方向的必要接口。
+
+本稿的结论不包括：每个环境中所有方向都逃逸；逃逸轨迹离原点的距离趋于无穷；扩散速度或中心极限定理；格点风树 Q3.1；临界几何概率的额外判断。
+
+\section{证明责任、来源与复核记录}
+
+本稿的分析路线承接 \cite{oai} 的局部角 Fourier 能量方法，新增并逐项检查的接口是：
+\begin{enumerate}
+\item 全空间 Liouville 测度无限，但 $f$ 及时间平均始终具有同一有限底空间支撑；所有端项使用 $\norm f_2$，不冒用有限测度空间的归一化。
+\item 有限镜段的交点应按内在完成的不同扇区拆开；所得小于 $2\pi$ 的锥角不会破坏局部面积 $O(\delta^2)$ 与平滑估计。
+\item 生成元配对替代逐角代表元的轨段积分，所配对函数都属于明确的 $\Dom(X)$，并利用支撑余量消除截断导数项。
+\item 第一次极限仅有 $s^{-1/2}$ 的梯度界；第二次极限必须重新使用精确局部不变方程与有界性，得到与 $s$ 无关的界。
+\item 正向有界集合通过有限测度及可逆性成为模零不变集；这是排除内部困陷的步骤，不能由从无穷远无捕获替代。
+\item 局部有限截断保留整条镜段；原来的无界空隙包含于截断后的无界空隙。
+\item 平移平稳性先将几乎每个位置结论移到原点；只有均匀角分布再允许对每个固定方向使用旋转不变性。
+\end{enumerate}
+
+本轮的分析链、几何连接及概率量词均经过分工独立复核；复核建议的生成元强连续性、图范数逼近、安全区域范数及完成曲面的适当性，已补入本版正文。复核未发现剩余的实质证明缺口。上述状态是内部数学审查，不等于外部同行审稿或完整形式化；本文也不主张文献优先权。随附包保存原始 v0.1、完整核验记录、来源版本及已排除的路线，供继续审查。
+
+v1.1 根据后续核查意见补明有限时间累积轨迹在完成曲面中的 Cauchy 性与唯一极限，并展开原有闭包表述，明确反射时刻的位置属于空隙边界。修订记录及 v1.0 原稿保存在随附包中。
+
+\begin{thebibliography}{9}
+\bibitem{grimmett} Geoffrey R. Grimmett, \emph{Selected problems in probability theory}, 2022, arXiv:2205.07318v1, \S3.3, Question 3.2.\newline
+\url{https://arxiv.org/abs/2205.07318}
+
+\bibitem{harris} Matthew Harris, \emph{Nontrivial Phase Transition in a Continuum Mirror Model}, Journal of Theoretical Probability 14 (2001), 299--317. DOI: 10.1023/A:1011185511572.\newline
+\url{https://doi.org/10.1023/A:1011185511572}
+
+\bibitem{oai} OpenAI, \emph{Ergodicity of triangular billiards with an irrational angle}, September 25, 2026, \S\S3--5, Lemmas 2--4 and Proposition 5. Primary manuscript and source:\newline
+\href{https://github.com/openai/math/tree/main/preprints/Ergodicity-of-triangular-billiards-with-an-irrational-angle-September-25-2026}{OpenAI Mathematics：2026-09-25 原文及源文件目录}
+
+\bibitem{fornimoll} Giovanni Forni and Nelson Moll, \emph{Cohomological equation for geodesic flows on flat surfaces}, 2025, arXiv:2510.18128v1.\newline
+\url{https://arxiv.org/abs/2510.18128}
+
+\bibitem{msz} Zachary Mitchell, Gregory Simon and Xueying Zhao, \emph{Trapping light rays aperiodically with mirrors}, Involve 5(1) (2012), 9--14.\newline
+\url{https://msp.org/involve/2012/5-1/involve-v5-n1-p02-s.pdf}
+\end{thebibliography}
+\end{document}
