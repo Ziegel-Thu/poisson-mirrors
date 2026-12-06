@@ -1,0 +1,2 @@
+'Q32.Geometry.finite_mirror_unfolding_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Public finite_mirror_unfolding_exists verified at its original name and type.

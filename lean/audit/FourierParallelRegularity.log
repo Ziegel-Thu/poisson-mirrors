@@ -1,0 +1,8 @@
+'Q32.FlatSurface.FourierParallel.exists_nonneg_ae_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.FlatSurface.FourierParallel.bounded_local_invariant_coefficient_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Q32.FlatSurface.FourierParallel.bounded_local_invariant_has_derivativeModes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Replaced the original coefficient estimate proof with no change to its statement.

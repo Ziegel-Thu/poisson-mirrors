@@ -1,0 +1,9 @@
+q32_integrated/src/Q32AxisPoissonCounterexample.lean:40:4: warning: This simp argument is unused:
+  measurableSet_singleton
+
+Hint: Omit it from the simp argument list.
+  simp [axisMarkLaw, Measure.add_apply, Measure.smul_apply, Measure.dirac_apply',
+      m̵e̵a̵s̵u̵r̵a̵b̵l̵e̵S̵e̵t̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵,̵ ̵Ne.symm verticalMark_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Q32.axis_mirror_escape_probability_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

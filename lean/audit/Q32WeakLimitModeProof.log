@@ -1,0 +1,1 @@
+'Q32.FlatSurface.FourierParallel.q32_signed_mode_functional' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+Q32_FULL_ACCEPTED Q32.poisson_mirror_escape [propext, Classical.choice, Quot.sound]
+Q32_FULL_ACCEPTED Q32.EndFree.ae_actual_full_domain [propext, Classical.choice, Quot.sound]
+Q32_FULL_ACCEPTED Q32.EndFree.component_ae_globalTrace [propext, Classical.choice, Quot.sound]
+Q32_FULL_ACCEPTED Q32.EndFree.finite_all_components_trace [propext, Classical.choice, Quot.sound]
+Q32_FULL_ACCEPTED Q32.EndFree.ae_fullPhase_globalTrace [propext, Classical.choice, Quot.sound]
+Q32_FULL_ACCEPTED Q32.ae_globalTrace_all_phases [propext, Classical.choice, Quot.sound]
+Q32_FULL_ACCEPTED Q32.poisson_ae_regular_all_phases [propext, Classical.choice, Quot.sound]

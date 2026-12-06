@@ -1,0 +1,3 @@
+'Q32.FlatSurface.FourierParallel.chart_test_modeP_pairing_representation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

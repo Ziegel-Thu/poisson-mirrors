@@ -1,0 +1,8 @@
+PASS Q32.FlatSurface.FourierParallel.bounded_local_invariant_coefficient_estimate: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS Q32.FlatSurface.FourierParallel.bounded_local_invariant_has_derivativeModes: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS Q32.FlatSurface.FourierParallel.q32_compact_support_stokes: [propext, Classical.choice, Quot.sound]
+PASS Q32.FlatSurface.FourierParallel.q32_safeSmoothingAxes: [propext, Classical.choice, Quot.sound]

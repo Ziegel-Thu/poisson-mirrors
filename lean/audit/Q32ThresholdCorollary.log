@@ -1,0 +1,7 @@
+'Q32.direction_average_positive_iff_unbounded_void' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.uniform_fixed_direction_positive_iff_unbounded_void' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.axis_fixed_direction_strictly_below_void_of_positive_void' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Q32.direction_average_positive_below_needle_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.uniform_fixed_direction_positive_below_needle_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

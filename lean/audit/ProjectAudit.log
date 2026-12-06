@@ -1,0 +1,55 @@
+AUDIT_LOCAL_DECLARATIONS 3169
+AUDIT_DIRECT_SORRY_LEAVES 0
+AUDIT_REACHABLE Q32.origin_direction_average true
+AUDIT_REACHABLE Q32.Geometry.locally_finite_globalTrace_escape true
+AUDIT_REACHABLE Q32.Geometry.finite_globalTrace_escape true
+AUDIT_REACHABLE Q32.FlatSurface.compact_support_rigidity true
+AUDIT_REACHABLE Q32.SMeasure.direction_average_of_phase_null true
+AUDIT_REACHABLE Q32.SModel.activeSlot_equiv_of_counting_eq true
+AUDIT_REACHABLE Q32.ConfigurationEventSelection.selectedRaw true
+AUDIT_REACHABLE Q32.Billiard.trueEscape_iff_countable true
+AUDIT_REACHABLE Q32.BilliardRaw.measurable_state true
+AUDIT_MAIN_AXIOMS [propext, Classical.choice, Quot.sound]
+'Q32.SMeasure.origin_bad_phase_null_of_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.SMeasure.direction_average_of_phase_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Billiard.globalTrace_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Billiard.position_realizes_globalTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Billiard.regular_iff_globalTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Billiard.globalTrace_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.ActiveSlotMatching.activeSlot_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.SModel.activeSlot_equiv_of_counting_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.SModel.rebox_activeSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.SModel.transport_configurationLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.SModel.poisson_ae_generalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.SModel.configuration_representable_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.SModel.configuration_unbounded_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.ConfigurationEventSelection.exists_measurable_counting_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Q32.Billiard.trueEscape_iff_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.BilliardRawEvents.measurableSet_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.BilliardRawEvents.measurableSet_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Geometry.globalTrace_wholeSegmentTruncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Geometry.globalTrace_of_wholeSegmentTruncations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Geometry.globalTrace_mem_component_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Geometry.TraceLocality.state_position_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Geometry.TraceLocality.regularInitial_of_wholeSegmentTruncations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Q32.Geometry.FiniteMirrorUnfolding.trapped_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.Geometry.FiniteMirrorUnfolding.trapped_indicator_flowInvariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Q32.FlatSurface.memLp_two_of_memLp_top_ae_zero_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.FlatSurface.flatMeasures_map_directionProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.FlatSurface.surfaceArea_regular_finite_open_neighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Q32.FlatSurface.surfaceArea_cone_halfBall_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.FlatSurface.liouville_compact_base_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.FlatSurface.bounded_baseCompact_memLp_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.FlatSurface.parallel_l2_modes_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.FlatSurface.compact_support_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.TranslationTransfer.map_markedTranslation_intensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.SModel.bad_probability_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.poisson_mirror_escape' depends on axioms: [propext, Classical.choice, Quot.sound]

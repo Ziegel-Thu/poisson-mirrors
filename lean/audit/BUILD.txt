@@ -1,0 +1,25 @@
+159 targets to compile
+[20/159] TranslationTransfer exit 0
+[40/159] Q32PhysicalLiftMeasure exit 0
+[60/159] Q32ActualAffineGerms exit 0
+[80/159] Q32TransverseFourierTests exit 0
+[100/159] Q32FirstLimitTransverseFrontier exit 0
+[120/159] Q32LongitudinalSmoothingGraph exit 0
+[140/159] Q32AuxInvariantSmoothing exit 0
+[148/159] Q32CoefficientFinalAudit exit 0
+[156/159] ProjMain exit 0
+[158/159] ProjectAudit exit 0
+[159/159] Q32MainReleaseAudit exit 0
+159/159 complete; failures []; pending 0
+
+3 targets to compile
+[3/3] Q32EndFreeTrace exit 0
+3/3 complete; failures []; pending 0
+
+2 targets to compile
+[2/2] Q32FullReleaseAudit exit 0
+2/2 complete; failures []; pending 0
+
+1 targets to compile
+[1/1] Q32FiniteMirrorDeliveryAudit exit 0
+1/1 complete; failures []; pending 0

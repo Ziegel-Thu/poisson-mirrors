@@ -1,0 +1,3 @@
+'Q32.origin_direction_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.uniform_fixed_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q32.poisson_mirror_escape' depends on axioms: [propext, Classical.choice, Quot.sound]

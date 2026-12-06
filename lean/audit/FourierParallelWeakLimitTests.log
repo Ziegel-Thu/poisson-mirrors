@@ -1,0 +1,1 @@
+'Q32.FlatSurface.FourierParallel.chartTestVectors_span_dense' depends on axioms: [propext, Classical.choice, Quot.sound]

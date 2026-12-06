@@ -1,0 +1,74 @@
+'Q32.FlatSurface.FourierParallel.actual_two_modes_chart_test_pairings_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Q32.FlatSurface.FourierParallel.actual_two_modes_pairings_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@endpoint_pairing_tendsto_of_uniform_derivatives : ∀ {X : Type u_2} [inst : MetricSpace X] {sing : Finset X}
+  [inst_1 : ChartedSpace Plane (RegularPart X sing)] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]
+  (surface : EuclideanConeSurface X sing) (μ : FlatMeasures ⋯) (f : DirectionBundle ⋯ → ℂ) (hf : MemLp f 2 μ.liouville)
+  (P B : ℤ → ↥(PhaseL2 surface μ)),
+  HasFourierWeakDerivatives surface μ f P B →
+    ∀ (g : ℕ → ↥(PhaseL2 surface μ)) (Pg Bg : ℕ → ℤ → ↥(PhaseL2 surface μ)),
+      (∀ (n : ℕ), HasFourierWeakDerivatives surface μ (↑↑(g n)) (Pg n) (Bg n)) →
+        Tendsto g atTop (𝓝 (MemLp.toLp f hf)) →
+          ∀ (m : ℤ) (C : ℝ),
+            0 ≤ C →
+              (∀ (n : ℕ), ‖Pg n (m - 2)‖ ≤ C) →
+                (∀ (n : ℕ), ‖Bg n m‖ ≤ C) →
+                  ∃ φ,
+                    StrictMono φ ∧
+                      Tendsto
+                        (fun n => firstLinearPairing surface μ (B m) (transverseMode surface μ (Pg (φ n)) (Bg (φ n)) m))
+                        atTop (𝓝 (firstLinearPairing surface μ (B m) (transverseMode surface μ P B m)))
+'Q32.FlatSurface.FourierParallel.endpoint_pairing_tendsto_of_uniform_derivatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Q32.FlatSurface.FourierParallel.endpoint_pairing_tendsto_of_uniform_derivatives.{u_1} : ∀ {X : Type u_1}
+  [inst : MetricSpace X] {sing : Finset X} [inst_1 : ChartedSpace Plane (RegularPart X sing)]
+  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] (surface : EuclideanConeSurface X sing) (μ : FlatMeasures ⋯)
+  (f : DirectionBundle ⋯ → ℂ) (hf : MemLp f 2 μ.liouville) (P B : ℤ → ↥(PhaseL2 surface μ)),
+  HasFourierWeakDerivatives surface μ f P B →
+    ∀ (g : ℕ → ↥(PhaseL2 surface μ)) (Pg Bg : ℕ → ℤ → ↥(PhaseL2 surface μ)),
+      (∀ (n : ℕ), HasFourierWeakDerivatives surface μ (↑↑(g n)) (Pg n) (Bg n)) →
+        Tendsto g atTop (𝓝 (MemLp.toLp f hf)) →
+          ∀ (m : ℤ) (C : ℝ),
+            0 ≤ C →
+              (∀ (n : ℕ), ‖Pg n (m - 2)‖ ≤ C) →
+                (∀ (n : ℕ), ‖Bg n m‖ ≤ C) →
+                  ∃ φ,
+                    StrictMono φ ∧
+                      Tendsto
+                        (fun n => firstLinearPairing surface μ (B m) (transverseMode surface μ (Pg (φ n)) (Bg (φ n)) m))
+                        atTop (𝓝 (firstLinearPairing surface μ (B m) (transverseMode surface μ P B m))) :=
+fun {X} [MetricSpace X] {sing} [ChartedSpace Plane (RegularPart X sing)] [MeasurableSpace X] [BorelSpace X] surface μ f
+    hf P B hder g Pg Bg hderg hstrong m C hC hP hB =>
+  And.casesOn (actual_two_modes_pairings_tendsto surface μ f hf P B hder g Pg Bg hderg hstrong m C hC hP hB)
+    fun hmodeP hmodeB =>
+    Exists.intro id
+      ⟨strictMono_id,
+        have hp := hmodeP (B m);
+        have hb := hmodeB (B m);
+        have hpair := Tendsto.mul tendsto_const_nhds (Tendsto.sub hp hb);
+        Eq.mpr
+          (id
+            (congr
+              (congrFun'
+                (congrArg Tendsto
+                  (funext fun n =>
+                    Eq.trans (inner_smul_left (Pg n (m - 2) - Bg n m) (B m) Complex.I)
+                      (Eq.trans (congrArg (HMul.hMul (star Complex.I)) (inner_sub_left (Pg n (m - 2)) (Bg n m) (B m)))
+                        (mul_sub (star Complex.I) (inner ℂ (Pg n (m - 2)) (B m)) (inner ℂ (Bg n m) (B m))))))
+                atTop)
+              (congrArg 𝓝
+                (Eq.trans (inner_smul_left (P (m - 2) - B m) (B m) Complex.I)
+                  (Eq.trans (congrArg (HMul.hMul (star Complex.I)) (inner_sub_left (P (m - 2)) (B m) (B m)))
+                    (mul_sub (star Complex.I) (inner ℂ (P (m - 2)) (B m)) (inner ℂ (B m) (B m))))))))
+          (Eq.mp
+            (congr
+              (congrFun'
+                (congrArg Tendsto
+                  (funext fun x => mul_sub (star Complex.I) (inner ℂ (Pg x (m - 2)) (B m)) (inner ℂ (Bg x m) (B m))))
+                atTop)
+              (congrArg 𝓝 (mul_sub (star Complex.I) (inner ℂ (P (m - 2)) (B m)) (inner ℂ (B m) (B m)))))
+            hpair)⟩

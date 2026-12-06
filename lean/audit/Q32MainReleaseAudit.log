@@ -1,0 +1,33 @@
+Q32_RELEASE_ACCEPTED Q32.poisson_mirror_escape [propext, Classical.choice, Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.Release.original_poisson_mirror_escape [propext, Classical.choice, Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.Geometry.finite_mirror_unfolding_exists [propext, Classical.choice, Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.FlatSurface.FourierParallel.good_average_smoothing_first_limit [propext,
+ Classical.choice,
+ Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.FlatSurface.FourierParallel.flowChartTest_has_strong_derivative [propext,
+ Classical.choice,
+ Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.FlatSurface.FourierParallel.bounded_local_invariant_coefficient_estimate [propext,
+ Classical.choice,
+ Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.FlatSurface.FourierParallel.chartTest_orthogonal_coefficient_test [propext,
+ Classical.choice,
+ Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.FlatSurface.FourierParallel.chart_test_modeP_pairing_representation [propext,
+ Classical.choice,
+ Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.FlatSurface.FourierParallel.chart_test_modeB_pairing_representation [propext,
+ Classical.choice,
+ Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.FlatSurface.FourierParallel.endpoint_pairing_tendsto_of_uniform_derivatives [propext,
+ Classical.choice,
+ Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.direction_average_positive_below_needle_threshold [propext, Classical.choice, Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.uniform_fixed_direction_positive_below_needle_threshold [propext, Classical.choice, Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.direction_average_positive_iff_unbounded_void [propext, Classical.choice, Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.uniform_fixed_direction_positive_iff_unbounded_void [propext, Classical.choice, Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.axis_mirror_escape_probability_zero [propext, Classical.choice, Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.axis_fixed_direction_strictly_below_void_of_positive_void [propext,
+ Classical.choice,
+ Quot.sound]
+Q32_RELEASE_ACCEPTED Q32.BilliardRaw.position_joint_measurable [propext, Classical.choice, Quot.sound]

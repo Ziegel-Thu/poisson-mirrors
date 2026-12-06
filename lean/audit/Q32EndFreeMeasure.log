@@ -1,0 +1,6 @@
+q32_integrated/src/Q32EndFreeMeasure.lean:52:22: warning: Variable name `surface` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+q32_integrated/src/Q32EndFreeMeasure.lean:210:10: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead

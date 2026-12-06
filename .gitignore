@@ -8,3 +8,9 @@ build/
 *.fdb_latexmk
 *.synctex.gz
 __pycache__/
+
+# Lean dependencies and build cache
+lean/.lake/
+!lean/audit/**/*.log
+!lean/audit/*.log
+!lean/evidence/**/*.log

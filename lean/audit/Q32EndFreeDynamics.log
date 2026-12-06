@@ -1,0 +1,67 @@
+q32_integrated/src/Q32EndFreeDynamics.lean:89:99: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+q32_integrated/src/Q32EndFreeDynamics.lean:89:99: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+q32_integrated/src/Q32EndFreeDynamics.lean:129:0: warning: automatically included section variable(s) unused in theorem `Q32.EndFree.q32ActualPartialMap_on`:
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+q32_integrated/src/Q32EndFreeDynamics.lean:134:0: warning: automatically included section variable(s) unused in theorem `Q32.EndFree.q32ActualPartialDomain_open`:
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+q32_integrated/src/Q32EndFreeDynamics.lean:139:0: warning: automatically included section variable(s) unused in theorem `Q32.EndFree.q32ActualPartialMap_measurable`:
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+q32_integrated/src/Q32EndFreeDynamics.lean:231:0: warning: automatically included section variable(s) unused in theorem `Q32.EndFree.q32_actualChartStep_project`:
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+q32_integrated/src/Q32EndFreeDynamics.lean:419:6: warning: 'change dist (phaseProj surface (F.map (g n) z)) p < δ' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+q32_integrated/src/Q32EndFreeDynamics.lean:440:0: warning: automatically included section variable(s) unused in theorem `Q32.EndFree.q32_limit_of_unit_speed_halfOpen`:
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+q32_integrated/src/Q32EndFreeDynamics.lean:486:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+q32_integrated/src/Q32EndFreeDynamics.lean:551:0: warning: automatically included section variable(s) unused in theorem `Q32.EndFree.q32_trajectory_chartInterval`:
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+q32_integrated/src/Q32EndFreeDynamics.lean:661:0: warning: automatically included section variable(s) unused in theorem `Q32.EndFree.regularPhase_secondCountable`:
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+q32_integrated/src/Q32EndFreeDynamics.lean:864:6: warning: Variable name `hd` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Q32.EndFree.ae_actual_full_domain' depends on axioms: [propext, choice, Quot.sound]
